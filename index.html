@@ -5,26 +5,235 @@
 <body>
 
   <hgroup>
-    <h1>Mapping Commercial Properties in Minneapolis 1984-2000</h1>
-    <h2>Final project for 34:970:595 Command Line GIS Fall 2026</h2>
+    <h1>Mapping Commercial Properties in Minneapolis 2000-2025</h1>
+    <h2>34:970:595 Command Line GIS Fall 2026 Final Project</h2>
     <h3>McLean Cozine</h3>
   </hgroup>
 
   <main>
+    <p>
+      This page is home to my final project for the Rutgers Bloustein School of Planning and Public Policy Fall 2026 Command Line
+      GIS class.<sup><a id="ref-1" href="#fn-1">[1]</a></sup> For this project, I looked at how and where commercial properties 
+      in Minneapolis moved over time in relation to changes in median household income across the city. The goal was to consider
+      whether or not local changes in commercial land use could be associated with changes in income. A description of the datasets 
+      used and a brief discussion of how they were handled can be found in the
+      <a href="#dataset-discussion">Dataset Discussion</a> section. 
+    </p>
     <section>
       <h2>Commercial Properties in Minneapolis</h2>
-      <img src="images/small_mults.svg", alt="Four maps showing commercial properties in Minneapolis from 1984 to 2025"
-        width="1100" height="450"/>
+      <section>
+        <h3>Commercial Property Locations</h3>
+        <p>
+          The first thing that I looked at was the location of commercial properties in Minneapolis. Specifically, I
+          isolated commercial land uses from a dataset of the land use at every property in the city from 1984 to 2025. I then
+          filtered the data to 1984, 2000, 2016, and 2025 (Figure 1).
+        </p>
+        <figure>
+          <figcaption>Figure 1: Commercial Properties in Minneapolis 1984-2025</figcaption>
+          <img src="images/comm_props_1984_2025.svg", alt="Four maps showing commercial properties in Minneapolis from 1984 to 2025"
+          width="1100" height="450"/>
+        </figure>
+        <p>
+          Looking at these maps, it's apparent that the location of commercial land uses is remarkably consistent over the decades. 
+          This is not particularly surprising, as land uses are largely mediated by available structures and zoning regulations. 
+          Both buildings and zoning laws tend not to change frequently, making it unsurprising that all years examined had
+          similar patterns of commercial land uses. 
+        </p>
+        <p>
+          In the maps, downtown is clearly visible as the dense cluster of commercial properties in the middle of the city. Lake
+          Street is also clearly visible running east-to-west south of downtown. Other major corridors can be seen as well, including
+          Hiawatha Avenue in the southeast, Hennepin and Nicollet Avenues in south Minneapolis, Broadway in north Minneapolis, and
+          Central Avenue in Northeast. 
+        </p>
+        <p>
+          These maps do highlight one concern with this dataset, though. Between 1984 and 2000 the data gets much more granular,
+          with larger commercial clusters disaggregated and smaller pockets of commercial use recorded much more faithfully. This
+          is likely the result of improvements in data availability and collection methodologies made during that time, which make
+          comparisons between 1984 and 2000 difficult.<sup><a id="ref-2" href="#fn-2">[2]</a></sup> Fortunately, the data is much
+          more comparable between 2000 and 2025, with the maps showing similar levels of detail between the two years.
+          <sup><a id="ref-3" href="#fn-3">[3]</a></sup>
+        </p>
+      </section>
+      <section>
+        <h3>Commercial Property Concentrations</h2>
+        <p>
+          The actual locations of commercial properties over time are interesting, but they don't lend themselves well to deeper
+          analysis. To better analyze the geographic patterns of commercial land use within Minneapolis, therefore, I calculated the
+          concentration of commercial properties across the city. Specifically, I looked at each Census block group in the city
+          <sup><a id="ref-4" href="#fn-4">[4]</a></sup> and calculated the percentage of its land area that was covered by
+          commercial properties in both 2000 and 2025 (Figure 2).<sup><a id="ref-5" href="#fn-5">[5]</a></sup> 
+        </p>
+        <figure>
+          <figcaption>Figure 2: Commercial Property Concentration by Block Group, Minneapolis, MN, 2000 & 2025</figcaption>
+          <p></p>
+          <img src="images/comm_concentration_2000_2025.svg" alt="Two maps of the commercial property concentration in Minneapolis, one for 2000 and one for 2025"
+          width="1000" height="600"\>
+        </figure>
+        <p>
+          As with the maps of commercial property locations, downtown stands out in the maps of commercial property
+          concentrations, particularly in 2000. Lake Street and Hiawatha Avenue are also clearly visible, along with the mixed use
+          commercial and industrial areas in Northeast and on the western bank of the Mississippi north of downtown. 
+        </p>
+        <p>
+          The most notable takeaway from these maps, though, is the seeming reduction in the concentration of commercial land uses
+          throughout the city. There are far fewer block groups with more than 15% of their land covered by commercial properties
+          in 2025 than in 2000. At the same time, there are far more block groups with less than 2% of their land area covered by
+          commercial properties in 2025 than in 2000. Commercial properties thus seem to cover less land in most block groups across
+          the city, and the places where they remain prominent appear to have become more geographically concentrated. It is hard to
+          say why this may be. One possible explanation is that the number of commercial properties is falling across Minneapolis,
+          particularly in the city's outer neighborhoods and away from major corridors. If true, this is a significant development.
+          However, these changes could also be due to improvements in the data collection and analysis techniques used in the
+          preparation of this dataset. To the extent that this is true, what appears to be change on the maps may simply represent
+          more accurate classifications rather than any actual change in the underlying land uses. 
+        </p>
+      </section>
+      <section>
+        <h3>Commercial Property Concentration Change</h3>
+        <p>
+          While I could not settle the question of which changes are real and which are simply artifacts of more accurate data, I
+          did decide to look more closely at the change in commercial land use concentration between 2000 and 2025. To do so, I
+          first calculated the raw percentage point change in the percent of land area devoted to commercial uses in each block
+          group in Minneapolis (Figure 3).
+        </p>
+        <figure>
+          <figcaption>Figure 3: Change in Commercial Property Concentration, Minneapolis, MN 2000-2025</figcaption>
+          <p></p>
+          <img src="images/comm_prop_change_pp.svg" alt="Map of the change in commercial property concentration in Minneapolis 2000-2025"
+            width="600" height="600"\>
+        </figure>
+        <p>
+          Looking at this map, the largest losses mostly occured in the block groups covering downtown south to Lake Street. However,
+          there are smaller losses spread throughout the city. Overall, far fewer block groups saw an increase in their commercial
+          property concentration from 2000 to 2025 than saw a decrease, matching what was seen in Figure 2. Those block groups that
+          did see an increase in commercial property concentration are somewhat dispersed throughout the city, though there are
+          more of them north of downtown and a cluster along the Hiawatha Avenue corridor.
+        </p>
+        <p>
+          While this map paints an interesting picture, it does not tell the whole story. In particular, it does not tell the
+          proportion of each block group's commercial properties that were gained or lost from 2000 to 2025. Many block groups had
+          small concentrations of commercial properties in both 2000 and 2025, and any changes in those block groups do not
+          register highly on this map. To account for this, I next looked at the percent change in the percent of land area devoted
+          to commercial uses in each block group from 2000 to 2025 (Figure 4).
+        </p>
+        <figure>
+          <figcaption>Figure 4: Percent Change in Commercial Property Concentration, Minneapolis, MN 2000-2025</figcaption>
+          <p></p>
+          <img src="images/comm_prop_change_pct.svg" alt="Two maps showing the percent change in commercial property concentration in Minneapolis 2000-2025"
+            width="1000" height="600"\>
+        </figure>
+        <p>
+          These maps give a more complete understanding of the dynamics at play. In looking at them, it is clear that large numbers
+          of block groups across the city lost meaningful amounts of their commercial property coverage from 2000 to 2025, while
+          only a small number of block groups had meaningful gains. Just on visual inspection, the number of block groups that lost
+          50% or more of their commercial property coverage dwarfs the number of block groups that gained even 25%. These losses
+          are widespread and affect almost all parts of the city, indicating a broad decline in commercial land uses citywide. While
+          much less widespread, gains are also dispersed, but they do appear more frequently north of downtown and have a cluster
+          around Hiawatha Avenue.
+        </p>
+        <p>
+          Compared to the raw change in commercial property coverage, downtown stands out much less in this map of percent change.
+          This indicates that while downtown did lose a large amount of commercial land use coverage from 2000 to 2025, its rates
+          of loss were broadly similar to those seen in many other parts of the city. Conversely, while most outlying areas
+          were of little note in the raw change map, many of those areas stand out in this map of percent change. It appears, then,
+          that outlying areas of Minneapolis are seeing large declines in their relative concentration of commercial land uses.
+          Many of these areas may only have had a small amount of commercial properties to begin with, but it seems that they
+          are losing much of what they do have.
+        </p>
+      </section>
+      <p>
+        Ultimately, it is hard to know how robust these findings are. On the one hand, it is believable that Minneapolis lost
+        commercial properties between 2000 and 2025. The rise of online shopping during that period has profoundly changed the way
+        people shop and is often claimed to have caused the downfall of many brick-and-mortar businesses. The data shows that this
+        may have happened in Minneapolis, particularly to small, neighborhood stores. However, it is also possible that much of
+        what looks like change in these maps is actually the result of improvements in data collection and data quality in the
+        underlying dataset, and not a change in on-the-ground conditions.
+      </p>
+      <p>
+        One thing that is apparent is that the shape of commercial property locations did not meaningfully change in Minneapolis
+        between 2000 and 2025; the maps showing actual property locations look remarkably the same across the two years. This makes
+        sense to me, for the reasons described above. However, this data does not differentiate between occupied and vacant
+        commercial properties. This makes it hard to know how the locations of actual businesses changed during this period of time.
+        It is very possible that what looks like consistency in this dataset masks much greater variance in the types of businesses
+        that occupy commercial properties and the location of high- and low-occupancy commercial areas. As such, it is hard to know
+        from this dataset where business is actually happening in Minneapolis and how that may have changed over time.
+      </p>
     </section>
     <section>
-      <h2>Change in Commercial Property Concentration</h2>
-      <img src="images/comm_prop_change.svg" alt="Map of the change in commercial property concentration in Minneapolis from 2000 to 2025"
-        width="600" height="600"\>
+      <h2>Median Household Income</h2>
+      <p>
+        Despite the limitations of my commercial property data, I wanted to see if the observed changes showed any relation to
+        the spread of median household incomes across Minneapolis. 
+      </p>
+      <section>
+        <h3>Change in Median Household Income</h2>
+        <img src="images/mhi_change.svg" alt="Map of the change in median household income in Minneapolis from 2000 to 2024"
+          width="600" height="600"\>
+      </section>
+    </section>
+
+
+    <section>
+      <h2>Future Work</h2>
+      <p>
+        If you're reading this section, I was unable to finish all of the analysis that I wanted. 
+      </p>
+    </section>
+    <section id="dataset-discussion">
+      <h2>Dataset Discussion</h2>
+      
     </section>
     <section>
-      <h2>Change in Median Household Income</h2>
-      <img src="images/mhi_change.svg" alt="Map of the change in median household income in Minneapolis from 2000 to 2024"
-        width="600" height="600"\>
+      <h2>Notes</h2>
+      <p id="fn-1">
+        <a href="#ref-1">[1]</a> This project is meant largely to demonstrate knowledge of the technical GIS methods that we 
+        learned throughout the semester, with data analysis and research design a secondary concern. As such, much of the 
+        effort that went into this project was focused on data presentation, not developing a robust research methodology. 
+      </p>
+      <p id="fn-2">
+        <a href="#ref-2">[2]</a> This is confirmed by the <a href="https://www.arcgis.com/sharing/rest/content/items/cc02dc62364b42da970da54a29a9b08b/info/metadata/metadata.xml?format=default&output=html">dataset metadata</a>,
+        which states that "In general, over the land use years, more detailed land use information has been captured" and 
+        "changes in land use between early land use years (1984-1997) and more recent years (2000-2020) will exist in the data 
+        that do NOT necessarily represent actual land use change". In particular, it calls out that "[n]o documentation exists 
+        related to the process used for the 1984 land use interpretation...1984 data can be used for regional analysis, and 
+        possibly for general numbers for a community", but "THE 1984 LAND USE DATA IS UNRELIABLE FOR DETERMINING WHAT THE LAND 
+        USE WAS FOR ANY GIVEN LOCATION IN 1984" [emphasis in original]. Despite this, I have included 1984 data here for
+        visualization purposes as I believe the maps are at a small enough scale for the overall shape of the data to be
+        informative. 
+      </p>
+      <p id="fn-3">
+        <a href="#ref-3">[3]</a> This is again supported by <a href="https://www.arcgis.com/sharing/rest/content/items/cc02dc62364b42da970da54a29a9b08b/info/metadata/metadata.xml?format=default&output=html">the metadata</a>,
+        which specifically calls out 1997 and 2000 as years in which significant changes in classification and improvements in 
+        methodology and accuracy were made. Changes made after 2000 seem to be much smaller.
+      </p>
+      <p id="fn-4">
+        <a href="#ref-4">[4]</a> For this exercise, I used Census block groups because they are small enough to show detailed
+        geographic differences within the city of Minneapolis but large enough that data can be mapped to them with fairly high
+        levels of confidence. For both years and all datasets I mapped data to 2010 Census boundaries. This was largely driven by
+        the availability of <a href="https://www.nhgis.org/geographic-crosswalks">NHGIS crosswalks</a> to convert both 2000 and 2020
+        Census data to 2010 geographies. As I was using these crosswalks for Census data already, I used the same boundaries for
+        property data to make comparisons more direct.
+      </p>
+      <p id="fn-5">
+        <a href="#ref-5">[5]</a> This choice was largely driven by necessity. The land use data consists of a series of 
+        MultiPolygons that combine many properties into one shape. Since the data was not divided into discrete properties, I could
+        not calculate exact property counts for each block group. I therefore decided that calculating the percentage of the land
+        area of each block group that was covered by commercial land use MultiPolygons was the best proxy for determining the
+        percentage of properties in each block group devoted to commercial uses. 
+      </p>
+    </section>
+    <section>
+      <h2>Sources</h2>
+      <div>
+        <h4>Geography Files</h4>
+      </div>
+      <div>
+        <h4>Data Files</h4>
+        <p>
+          Jonathan Schroeder, David Van Riper, Steven Manson, Grace Cooper, Zachary Krause, Tracy Kugler, Tsu Zhu, and Steven
+          Ruggles. IPUMS National Historical Geographic Information System: Version 21.0 [dataset]. Minneapolis, MN: IPUMS. 2026.
+          <a href="http://doi.org/10.18128/D050.V21.0">http://doi.org/10.18128/D050.V21.0</a>
+        </p>
+      </div>
     </section>
   </main>
   
