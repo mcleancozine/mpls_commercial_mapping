@@ -17,7 +17,8 @@
       in Minneapolis moved over time in relation to changes in median household income across the city. The goal was to consider
       whether or not local changes in commercial land use could be associated with changes in income. A description of the datasets 
       used and a brief discussion of how they were handled can be found in the
-      <a href="#dataset-discussion">Dataset Discussion</a> section. 
+      <a href="#dataset-discussion">Dataset Discussion</a> section. An interactive map containing my data can be found in the
+      <a href="#interactive-map">Interactive Map</a> section.
     </p>
     <section>
       <h2>Commercial Properties in Minneapolis</h2>
@@ -30,8 +31,9 @@
         </p>
         <figure>
           <figcaption>Figure 1: Commercial Properties in Minneapolis 1984-2025</figcaption>
+          <p></p>
           <img src="images/comm_props_1984_2025.svg", alt="Four maps showing commercial properties in Minneapolis from 1984 to 2025"
-          width="1100" height="450"/>
+          height="400"/>
         </figure>
         <p>
           Looking at these maps, it's apparent that the location of commercial land uses is remarkably consistent over the decades. 
@@ -67,7 +69,7 @@
           <figcaption>Figure 2: Commercial Property Concentration by Block Group, Minneapolis, MN, 2000 & 2025</figcaption>
           <p></p>
           <img src="images/comm_concentration_2000_2025.svg" alt="Two maps of the commercial property concentration in Minneapolis, one for 2000 and one for 2025"
-          width="1000" height="600"\>
+          height="650"\>
         </figure>
         <p>
           As with the maps of commercial property locations, downtown stands out in the maps of commercial property
@@ -99,7 +101,7 @@
           <figcaption>Figure 3: Change in Commercial Property Concentration, Minneapolis, MN 2000-2025</figcaption>
           <p></p>
           <img src="images/comm_prop_change_pp.svg" alt="Map of the change in commercial property concentration in Minneapolis 2000-2025"
-            width="600" height="600"\>
+            height="650"\>
         </figure>
         <p>
           Looking at this map, the largest losses mostly occured in the block groups covering downtown south to Lake Street. However,
@@ -119,7 +121,7 @@
           <figcaption>Figure 4: Percent Change in Commercial Property Concentration, Minneapolis, MN 2000-2025</figcaption>
           <p></p>
           <img src="images/comm_prop_change_pct.svg" alt="Two maps showing the percent change in commercial property concentration in Minneapolis 2000-2025"
-            width="1000" height="600"\>
+            height="650"\>
         </figure>
         <p>
           These maps give a more complete understanding of the dynamics at play. In looking at them, it is clear that large numbers
@@ -159,28 +161,112 @@
       </p>
     </section>
     <section>
-      <h2>Median Household Income</h2>
-      <p>
-        Despite the limitations of my commercial property data, I wanted to see if the observed changes showed any relation to
-        the spread of median household incomes across Minneapolis. 
-      </p>
+      <h2>Median Household Income in Minneapolis</h2>
       <section>
-        <h3>Change in Median Household Income</h2>
-        <img src="images/mhi_change.svg" alt="Map of the change in median household income in Minneapolis from 2000 to 2024"
-          width="600" height="600"\>
+        <h3>Median Household Income</h2>
+        <p>
+          Despite the limitations of my commercial property data, I wanted to see if the observed changes in commercial land uses
+          showed any relation to the spread of median household incomes across Minneapolis. To do this, I mapped block group level
+          Census data for the city of Minneapolis in both 2000 and 2024 (the most recent year for which ACS 5-Year data is available).
+          First, I simply mapped median household income in 2000 and in 2024 (Figure 5).
+        </p>
+        <figure>
+          <figcaption>Figure 5: Median Household Income, Minneapolis, MN, 2000 & 2024</figcaption>
+          <p></p>
+          <img src="images/mhi_2000_2024.svg" alt="Maps showing the median household income in Minneapolis, MN in 2000 and 2024"
+            height="650"\>
+        </figure>
+        <p>
+          From these maps, it is immediately apparent that median household income has increased dramatically across Minneapolis.
+          However, this data is not adjusted for inflation, so using these maps to compare 2000 and 2024 isn't particularly
+          meaningful. Within each year, though, patterns arise. The highest incomes are largely located in south and southwest
+          Minneapolis, particularly around the Chain of Lakes. The lowest median household incomes are largely located in the
+          center of the city north-south, while north and Northeast Minneapolis have mostly moderate incomes.  
+        </p>
+        <p>
+          To make median household incomes more comparable across the two years, I first normalized each block group's median
+          household income to the median household income of Minneapolis as a whole (Figure 6). The results show where in each year
+          incomes are highest and lowest relative to that year's overall income levels. 
+        </p>
+        <figure>
+          <figcaption>Figure 6: Normalized Median Household Income, Minneapolis, MN, 2000 & 2024</figcaption>
+          <p></p>
+          <img src="images/mhi_normalized_2000_2024.svg" alt="Maps showing the median household income in Minneapolis, MN normalized to the citywide median in 2000 and 2024"
+            height="650"\>
+        </figure>
+        <p>
+          Within each year these maps, unsurprisingly, show the same patterns as the previous maps: relative incomes are highest
+          in southwest Minneapolis and lowest just around downtown. However, these maps do make the years more comparable to one
+          another. For example, in south Minneapolis some of the areas of highest median household income have shifted slightly
+          eastward from Lake Harriet toward Diamond Lake and Lake Nokomis. Areas of lower household income also appear to have
+          expanded slightly in north Minneapolis and just south of downtown, while downtown itself has seen its relative median
+          household income increase. Missing and low-confidence data in the 2024 estimates do interfere somewhat with the ability
+          to draw conclusions from this data, but the patterns of income distribution are quite clear. 
+        </p>
       </section>
+      <section>
+        <h3>Median Household Income Change</h3>
+        <p>
+          With income normalized within each year, I next calculated the percentage point change in each block group's median
+          household income as a percentage of the citywide median across the two years (Figure 7). 
+        </p>
+        <figure>
+          <figcaption>Figure 7: Raw Change in Normalized Median Household Income, Minneapolis, MN, 2000-2024</figcaption>
+          <p></p>
+          <img src="images/mhi_change_pp.svg" alt="Map showing the change in relative median household income in Minneapolis, MN from 2000 to 2024"
+            height="650"\>
+        </figure>
+        <p>
+          ADD ANALYSIS
+        </p>
+        <figure>
+          <figcaption>Figure 8: Percent Change in Normalized Median Household Income, Minneapolis, MN, 2000-2024</figcaption>
+          <p></p>
+          <img src="images/mhi_change_pct.svg" alt="Map showing the percent change in relative median household income in Minneapolis, MN from 2000 to 2024"
+            height="650"\>
+        </figure>
+        <p>ADD ANALYSIS</p>
+      </section>
+      <p>
+        ADD SECTION CONCLUSION
+      </p>
     </section>
-
-
+    <section id="interactive-map">
+      <h2>Interactive Map</h2>
+      <p>
+        ADD INTRO TO INTERACTIVE MAP
+      </p>
+      <iframe src="interactive_map.html" height="650" width="650"></iframe> 
+    </section>
+    <section>
+      <h2>Conclusions</h2>
+      <p>
+        ADD AN OVERALL CONCLUSION
+      </p>
+    </section>
     <section>
       <h2>Future Work</h2>
       <p>
-        If you're reading this section, I was unable to finish all of the analysis that I wanted. 
+        There were a few additional avenues of analysis that I had hoped to pursue but ran out of time for. The first was looking
+        at the change in foreign-born population within each block group to see if the presence of immigrant groups could be
+        associated with different rates of change in commercial land uses. The second was looking at whether or not Minneapolis'
+        light rail lines (the first of which opened in 2004) could be associated with different rates of change in commercial
+        property concentration. Anecdotally, the maps on this page indicate that this may be the case, as they show an increase
+        in commercial property concentration in many block groups along Hiawatha Avenue, where the oldest light rail line runs.
+        I would have liked to examine this more closely. 
+      </p>
+      <p>
+        In addition to looking at more variables, if I were trying to derive more meaningful results from this work I would certainly
+        undertake more statistical analysis of the data. Many of the questions I present here are prime candidates for regression
+        analysis and other statistical techniques (like difference-in-differences). However, as that work is outside the scope of
+        this class I did not do it here.
       </p>
     </section>
     <section id="dataset-discussion">
       <h2>Dataset Discussion</h2>
-      
+      <p>
+        ADD DATASET DISCUSSION - SEE CANVAS
+      </p>
     </section>
     <section>
       <h2>Notes</h2>
