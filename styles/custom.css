@@ -7,3 +7,13 @@ figure > picture > img {
   max-height: 90vh;
   width: fit-content;
 }
+
+iframe {
+    height: 90vh;
+    width: 100%;
+}
+
+.fig-ref {
+    font-weight: bold;
+    text-decoration: none;
+}

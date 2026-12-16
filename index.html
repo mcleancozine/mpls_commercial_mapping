@@ -31,16 +31,16 @@
         <h3>Commercial Property Locations</h3>
         <p>
           The first thing that I looked at was the location of commercial properties in Minneapolis. Specifically, I
-          isolated commercial land uses from a dataset of the land use at every property in the city from 1984 to 2025. I then
-          filtered the data to 1984, 2000, 2016, and 2025 (Figure 1).
+          isolated commercial land uses from a dataset of the land use at every property in the city for select years between
+          from 1984 and 2025. I then filtered the data to 1984, 2000, 2016, and 2025 (<a class="fig-ref" href="#fig-1">Figure 1</a>).
         </p>
-        <figure>
-          <figcaption>Figure 1: Commercial Properties in Minneapolis 1984-2025</figcaption>
+        <figure id="fig-1">
+          <figcaption>Figure 1: Commercial Properties in Minneapolis, 1984-2025</figcaption>
           <p></p>
           <img src="images/comm_props_1984_2025.svg", alt="Four maps showing commercial properties in Minneapolis from 1984 to 2025"/>
         </figure>
         <p>
-          Looking at these maps, it's apparent that the location of commercial land uses is remarkably consistent over the decades. 
+          Looking at these maps, it's apparent that the location of commercial land uses has been remarkably consistent over the decades. 
           This is not particularly surprising, as land uses are largely mediated by available structures and zoning regulations. 
           Both buildings and zoning laws tend not to change frequently, making it unsurprising that all years examined had
           similar patterns of commercial land uses. 
@@ -52,115 +52,131 @@
           Central Avenue in Northeast. 
         </p>
         <p>
-          These maps do highlight one concern with this dataset, though. Between 1984 and 2000 the data gets much more granular,
+          Also visible in these maps, though, is one major concern with this dataset. Between 1984 and 2000 the data gets much more granular,
           with larger commercial clusters disaggregated and smaller pockets of commercial use recorded much more faithfully. This
           is likely the result of improvements in data availability and collection methodologies made during that time, which make
-          comparisons between 1984 and 2000 difficult.<sup><a id="ref-2" href="#fn-2">[2]</a></sup> Fortunately, the data is much
-          more comparable between 2000 and 2025, with the maps showing similar levels of detail between the two years.
-          <sup><a id="ref-3" href="#fn-3">[3]</a></sup>
+          comparisons between 1984 and 2000 difficult.<sup><a id="ref-2" href="#fn-2">[2]</a></sup> The data is much more
+          comparable between 2000 and 2025, with the maps showing similar levels of detail between the two years,<sup><a id="ref-3" href="#fn-3">[3]</a></sup>
+          but difficulties differentiating changes in data availability from changes in actual conditions are a major limitation of this dataset.
+          Nonetheless, I found the data interesting and it suited this project well, so I mapped and analyzed it as best I could.
         </p>
       </section>
       <section>
         <h3>Commercial Property Concentrations</h2>
         <p>
           The actual locations of commercial properties over time are interesting, but they don't lend themselves well to deeper
-          analysis. To better analyze the geographic patterns of commercial land use within Minneapolis, therefore, I calculated the
+          analysis. To better analyze the geographic patterns of commercial land use within Minneapolis, then, I calculated the
           concentration of commercial properties across the city. Specifically, I looked at each Census block group in the city
           <sup><a id="ref-4" href="#fn-4">[4]</a></sup> and calculated the percentage of its land area that was covered by
-          commercial properties in both 2000 and 2025 (Figure 2).<sup><a id="ref-5" href="#fn-5">[5]</a></sup> 
+          commercial properties in 2000 and in 2025 (<a class="fig-ref" href="#fig-2">Figure 2</a>).<sup><a id="ref-5" href="#fn-5">[5]</a></sup> 
         </p>
-        <figure>
+        <figure id="fig-2">
           <figcaption>Figure 2: Commercial Property Concentration by Block Group, Minneapolis, MN, 2000 & 2025</figcaption>
           <p></p>
           <img src="images/comm_concentration_2000_2025.svg" alt="Two maps of the commercial property concentration in Minneapolis, one for 2000 and one for 2025"\>
         </figure>
         <p>
-          As with the maps of commercial property locations, downtown stands out in the maps of commercial property
+          As in the maps of commercial property locations over time, downtown also stands out in these maps of commercial property
           concentrations, particularly in 2000. Lake Street and Hiawatha Avenue are also clearly visible, along with the mixed use
-          commercial and industrial areas in Northeast and on the western bank of the Mississippi north of downtown. 
+          commercial and industrial areas in Northeast and on the western bank of the Mississippi north of downtown. For someone
+          familiar with Minneapolis, the pattern of land uses shown here is not particularly surprising.
         </p>
         <p>
-          The most notable takeaway from these maps, though, is the seeming reduction in the concentration of commercial land uses
-          throughout the city. There are far fewer block groups with more than 15% of their land covered by commercial properties
-          in 2025 than in 2000. At the same time, there are far more block groups with less than 2% of their land area covered by
-          commercial properties in 2025 than in 2000. Commercial properties thus seem to cover less land in most block groups across
-          the city, and the places where they remain prominent appear to have become more geographically concentrated. It is hard to
-          say why this may be. One possible explanation is that the number of commercial properties is falling across Minneapolis,
-          particularly in the city's outer neighborhoods and away from major corridors. If true, this is a significant development.
-          However, these changes could also be due to improvements in the data collection and analysis techniques used in the
-          preparation of this dataset. To the extent that this is true, what appears to be change on the maps may simply represent
-          more accurate classifications rather than any actual change in the underlying land uses. 
+          What was notable to me, though, was the widespread reduction in the share of land area occupied by commercial uses in this
+          dataset between 2000 and 2025. Looking at these maps, there are far fewer block groups in the top bucket of commercial
+          land use coverage (above 15%) in 2025 than in 2000 and far more block groups in the lowest bucket (below 2%). Commercial properties
+          appear to cover less land in most block groups across the city, and the number of block groups in which commercial
+          uses occupy a significant proportion of available land also appear to have become more geographically concentrated. If
+          this is an actual reflection of conditions on the ground, it is a significant development. It suggests that commercial
+          land uses are in decline across Minneapolis, particularly in the city's outer neighborhoods and away from major
+          transportation corridors. However, this decline may not correspond to actual changes in conditions. Rather, it might be
+          a product of better data collection and more accurate land classification procedures and not reflective of meaningful
+          changes in the underlying land uses.
         </p>
       </section>
       <section>
-        <h3>Commercial Property Concentration Change</h3>
+        <h3>Changes in Commercial Property Concentrations</h3>
         <p>
-          While I could not settle the question of which changes are real and which are simply artifacts of more accurate data, I
-          did decide to look more closely at the change in commercial land use concentration between 2000 and 2025. To do so, I
-          first calculated the raw percentage point change in the percent of land area devoted to commercial uses in each block
-          group in Minneapolis (Figure 3).
+          With that uncertainty in mind, I next looked at the change in commercial land use concentration between 2000 and 2025.
+          To do so, I calculated the raw percentage point change in the percent of land area occupied by commercial uses in
+          each block group in Minneapolis between the two years(<a class="fig-ref" href="#fig-3">Figure 3</a>).
         </p>
-        <figure>
-          <figcaption>Figure 3: Change in Commercial Property Concentration, Minneapolis, MN 2000-2025</figcaption>
+        <figure id="fig-3">
+          <figcaption>Figure 3: Change in Commercial Property Concentration, Minneapolis, MN, 2000-2025</figcaption>
           <p></p>
           <img src="images/comm_prop_change_pp.svg" alt="Map of the change in commercial property concentration in Minneapolis 2000-2025"\>
         </figure>
         <p>
-          Looking at this map, the largest losses mostly occured in the block groups covering downtown south to Lake Street. However,
-          there are smaller losses spread throughout the city. Overall, far fewer block groups saw an increase in their commercial
-          property concentration from 2000 to 2025 than saw a decrease, matching what was seen in Figure 2. Those block groups that
-          did see an increase in commercial property concentration are somewhat dispersed throughout the city, though there are
-          more of them north of downtown and a cluster along the Hiawatha Avenue corridor.
+          Looking at this map, the largest losses mostly occured downtown, along Lake Street, and in the block groups in between.
+          That said, smaller losses do appear regularly throughout the city, while gains in commercial property coverage are
+          much less common. Overall, far fewer block groups saw an increase in their commercial property concentration from 2000
+          to 2025 than saw a decrease, corroborating the observations made above. Increased commercial property concentrations can
+          be found in a few notable areas, though, including north Minneapolis along the Mississippi River and the Hiawatha Avenue
+          corridor in the southeast.
         </p>
         <p>
-          While this map paints an interesting picture, it does not tell the whole story. In particular, it does not tell the
-          proportion of each block group's commercial properties that were gained or lost from 2000 to 2025. Many block groups had
-          small concentrations of commercial properties in both 2000 and 2025, and any changes in those block groups do not
-          register highly on this map. To account for this, I next looked at the percent change in the percent of land area devoted
-          to commercial uses in each block group from 2000 to 2025 (Figure 4).
+          To more closely examine these results, I looked at the percent change in the percent of land area occupied
+          by commercial uses in each block group between 2000 and 2025 (<a class="fig-ref" href="#fig-4">Figure 4</a>). Many block
+          groups had small concentrations of commercial properties in both 2000 and 2025, so they did not register in the previous
+          map. Examining the percent change helps uncover these places and indicate where small absolute changes might represent
+          large relative changes.
         </p>
-        <figure>
-          <figcaption>Figure 4: Percent Change in Commercial Property Concentration, Minneapolis, MN 2000-2025</figcaption>
+        <figure id="fig-4">
+          <figcaption>Figure 4: Percent Change in Commercial Property Concentration, Minneapolis, MN, 2000-2025</figcaption>
           <p></p>
           <img src="images/comm_prop_change_pct.svg" alt="Two maps showing the percent change in commercial property concentration in Minneapolis 2000-2025"\>
         </figure>
         <p>
-          These maps give a more complete understanding of the dynamics at play. In looking at them, it is clear that large numbers
+          These maps give a more complete understanding of the data. In looking at them, it becomes clear that the data shows large numbers
           of block groups across the city lost meaningful amounts of their commercial property coverage from 2000 to 2025, while
-          only a small number of block groups had meaningful gains. Just on visual inspection, the number of block groups that lost
-          50% or more of their commercial property coverage dwarfs the number of block groups that gained even 25%. These losses
+          only a small number of block groups had meaningful gains. The number of block groups that lost
+          50% or more of their commercial property coverage appears to dwarf the number of block groups that gained even 25%. These losses
           are widespread and affect almost all parts of the city, indicating a broad decline in commercial land uses citywide. While
-          much less widespread, gains are also dispersed, but they do appear more frequently north of downtown and have a cluster
-          around Hiawatha Avenue.
+          much less widespread, gains are also dispersed, but they do appear more frequently north of downtown and around Hiawatha Avenue.
         </p>
         <p>
-          Compared to the raw change in commercial property coverage, downtown stands out much less in this map of percent change.
-          This indicates that while downtown did lose a large amount of commercial land use coverage from 2000 to 2025, its rates
-          of loss were broadly similar to those seen in many other parts of the city. Conversely, while most outlying areas
-          were of little note in the raw change map, many of those areas stand out in this map of percent change. It appears, then,
-          that outlying areas of Minneapolis are seeing large declines in their relative concentration of commercial land uses.
-          Many of these areas may only have had a small amount of commercial properties to begin with, but it seems that they
-          are losing much of what they do have.
+          Compared to the raw change in commercial property coverage, downtown stands out much less when considering percent change.
+          This indicates that while downtown lost large amounts of commercial land use coverage from 2000 to 2025, the rate at
+          which it lost that coverage was more similar to that seen in many other parts of the city. Conversely, while most outlying areas
+          were of little note in the raw change map, many of those areas stand out in this map of percent change. The data suggests,
+          then, that outlying areas of Minneapolis saw large declines in their relative concentration of commercial land uses from
+          2000 to 2025. Many of these areas only had small amounts of commercial property coverage to begin with, but they seem to
+          have lost much of what they did have.
+        </p>
+        <p>
+          The final way in which I analyzed the commercial property data was by comparing the percent change in land area occupied by
+          commercial uses in each block group to the change seen citywide. Overall, the dataset shows a 35% decline in the percent
+          of land occupied by commercial uses citywide from 2000 to 2025. By subtracting this number from the percent change seen
+          in each block group, I determined how each block group's percent change in commercial land use coverage compared to the citywide
+          percent change (<a class="fig-ref" href="#fig-5">Figure 5</a>). 
+        </p>
+        <figure id="fig-5">
+          <figcaption>Figure 5: Percent Change in Commercial Property Concentration vs. Citywide Change, Minneapolis, MN, 2000-2025</figcaption>
+          <p></p>
+          <img src="images/comm_prop_change_vs_city_pct.svg" alt="Two maps showing the percent change in commercial property concentration in Minneapolis 2000-2025 compared to the citywide change">
+        </figure>
+        <p>
+          These maps do not show immediately obvious geographic patterns. Block groups that over- and under-performed the citywide
+          change in commercial property coverage are spread across the city. However, in looking closer, a few places do stand out.
+          The northern parts of Northeast Minneapolis and those directly across from downtown largely underperformed the citywide
+          average, while the areas of around the University of Minnesota overperformed. Much of the area between downtown and Lake
+          Street underperformed the citywide average, while more of southwest Minneapolis overperformed. Finally, the core of
+          downtown underperformed the citywide average, but the North Loop and Loring Park immediately to its west and southwest
+          overperformed.
         </p>
       </section>
       <section>
         <h3>Takeaways</h3>
         <p>
-          Ultimately, it is hard to know how robust these findings are. On the one hand, it is believable that Minneapolis lost
-          commercial properties between 2000 and 2025. The rise of online shopping during that period has profoundly changed the way
-          people shop and is often claimed to have caused the downfall of many brick-and-mortar businesses. The data shows that this
-          may have happened in Minneapolis, particularly to small, neighborhood stores. However, it is also possible that much of
-          what looks like change in these maps is actually the result of improvements in data collection and data quality in the
-          underlying dataset, and not a change in on-the-ground conditions.
-        </p>
-        <p>
-          One thing that is apparent is that the shape of commercial property locations did not meaningfully change in Minneapolis
-          between 2000 and 2025; the maps showing actual property locations look remarkably the same across the two years. This makes
-          sense to me, for the reasons described above. However, this data does not differentiate between occupied and vacant
-          commercial properties. This makes it hard to know how the locations of actual businesses changed during this period of time.
-          It is very possible that what looks like consistency in this dataset masks much greater variance in the types of businesses
-          that occupy commercial properties and the location of high- and low-occupancy commercial areas. As such, it is hard to know
-          from this dataset where business is actually happening in Minneapolis and how that may have changed over time.
+          Ultimately, it is hard to know how robust these findings are. It is believable that Minneapolis lost commercial properties
+          between 2000 and 2025, but 35% seems high. The rise of online shopping during that period has profoundly changed the way
+          people shop and is said to have caused the downfall of many brick-and-mortar businesses. There have also been multiple
+          major economic and social disruptions to the city in that 25 period. So it may be that these numbers are correct. Moreover,
+          the patterns of which areas under- and over-performed the citywide change in commercial property concentration do match
+          my experience of which places in Minneapolis are more and less popular today than they were when I was a child. However,
+          it is also possible that much of what looks like change in this dataset is actually the result of improvements in data
+          collection and classification, not a change in on-the-ground conditions. In the end, the shape of the data seems broadly
+          correct, but the specifics are probably not entirely accurate.
         </p>
       </section>
     </section>
@@ -169,83 +185,136 @@
       <section>
         <h3>Median Household Income</h2>
         <p>
-          Despite the limitations of my commercial property data, I wanted to see if the observed changes in commercial land uses
-          showed any relation to the spread of median household incomes across Minneapolis. To do this, I mapped block group level
-          Census data for the city of Minneapolis in both 2000 and 2024 (the most recent year for which ACS 5-Year data is available).
-          First, I simply mapped median household income in 2000 and in 2024 (Figure 5).
+          After looking at the commercial property data, I wanted to see if the observed changes in commercial land uses across
+          Minneapolis showed any relation to changes in median household incomes. So I downloaded median household income data
+          at the block group level from the 2000 census and 2024 ACS 5-year estimates (the most recent year for which ACS 5-year
+          data is available). Then, I mapped the median household incomes in 2000 and in 2024 for each block group in Minneapolis
+          (<a class="fig-ref" href="#fig-6">Figure 6</a>).
         </p>
-        <figure>
-          <figcaption>Figure 5: Median Household Income, Minneapolis, MN, 2000 & 2024</figcaption>
+        <figure id="fig-6">
+          <figcaption>Figure 6: Median Household Income, Minneapolis, MN, 2000 & 2024</figcaption>
           <p></p>
           <img src="images/mhi_2000_2024.svg" alt="Maps showing the median household income in Minneapolis, MN in 2000 and 2024"\>
         </figure>
         <p>
           From these maps, it is immediately apparent that median household income has increased dramatically across Minneapolis.
           However, this data is not adjusted for inflation, so using these maps to compare 2000 and 2024 isn't particularly
-          meaningful. Within each year, though, patterns arise. The highest incomes are largely located in south and southwest
+          meaningful. Within each year, though, patterns can be seen. The highest incomes are largely located in south and southwest
           Minneapolis, particularly around the Chain of Lakes. The lowest median household incomes are largely located in the
-          center of the city north-south, while north and Northeast Minneapolis have mostly moderate incomes.  
+          center of the city, while north and Northeast Minneapolis have mostly moderate incomes.  
         </p>
         <p>
-          To make median household incomes more comparable across the two years, I first normalized each block group's median
-          household income to the median household income of Minneapolis as a whole (Figure 6). The results show where in each year
-          incomes are highest and lowest relative to that year's overall income levels. 
+          To make median household incomes more comparable across the two years, I normalized each block group's median household
+          income to the median household income of Minneapolis as a whole for each of the two years (<a class="fig-ref" href="#fig-7">Figure 7</a>).
+          The results show where incomes are highest and lowest relative to each year's overall income levels. 
         </p>
-        <figure>
-          <figcaption>Figure 6: Normalized Median Household Income, Minneapolis, MN, 2000 & 2024</figcaption>
+        <figure id="fig-7">
+          <figcaption>Figure 7: Normalized Median Household Income, Minneapolis, MN, 2000 & 2024</figcaption>
           <p></p>
           <img src="images/mhi_normalized_2000_2024.svg" alt="Maps showing the median household income in Minneapolis, MN normalized to the citywide median in 2000 and 2024"\>
         </figure>
         <p>
-          Within each year these maps, unsurprisingly, show the same patterns as the previous maps: relative incomes are highest
-          in southwest Minneapolis and lowest just around downtown. However, these maps do make the years more comparable to one
-          another. For example, in south Minneapolis some of the areas of highest median household income have shifted slightly
-          eastward from Lake Harriet toward Diamond Lake and Lake Nokomis. Areas of lower household income also appear to have
-          expanded slightly in north Minneapolis and just south of downtown, while downtown itself has seen its relative median
-          household income increase. Missing and low-confidence data in the 2024 estimates do interfere somewhat with the ability
-          to draw conclusions from this data, but the patterns of income distribution are quite clear. 
+          These maps unsurprisingly show the same very clear geographic patterns as the previous maps: relative incomes are highest
+          in southwest Minneapolis and lowest in the center of the city in both years. Most of the changes are fairly small, but
+          there are a few that I feel worth calling out. In south Minneapolis, some of the areas with the highest median household incomes
+          shifted slightly to the southeast from Lake Harriet toward Diamond Lake and Lake Nokomis. In the center of the city, south
+          of downtown, areas of lower household income appear to have consolidated somewhat, though missing data in 2024 makes this
+          hard to fully evaluate. Finally, downtown itself saw its median household income increase in relation to the citywide median
+          between 2000 and 2024. 
         </p>
       </section>
       <section>
-        <h3>Median Household Income Change</h3>
+        <h3>Changes in Median Household Income</h3>
         <p>
-          With income normalized within each year, I next calculated the percentage point change in each block group's median
-          household income as a percentage of the citywide median across the two years (Figure 7). 
+          To more directly compare median household incomes across the two years, I took each block group's median household income
+          as a percentage of the citywide median household income in both years and calculated the percentage point change between the two 
+          (<a class="fig-ref" href="#fig-8">Figure 8</a>). The resulting data captures the magnitude to which each block group's
+          median household income has changed in relation to the citywide median. 
         </p>
-        <figure>
-          <figcaption>Figure 7: Raw Change in Normalized Median Household Income, Minneapolis, MN, 2000-2024</figcaption>
+        <figure id="fig-8">
+          <figcaption>Figure 8: Percentage Point Change in Normalized Median Household Income, Minneapolis, MN, 2000-2024</figcaption>
           <p></p>
           <img src="images/mhi_change_pp.svg" alt="Map showing the change in relative median household income in Minneapolis, MN from 2000 to 2024"\>
         </figure>
         <p>
-          ADD ANALYSIS
+          This map is somewhat hard to pull meaningful patterns from. The block groups whose income decreased most as a percentage of the
+          citywide median are still some of the highest income block groups in the city. Perhaps from this it can be said that the highest income
+          people are spreading out across the city, but this feels like a stretch. The previously identified block groups around Lake
+          Harriet, Diamond Lake, and Lake Nokomis are visible here, with the changes seen in each matching what was observed above. 
+          Downtown and the areas directly to its west again show an increase in median household income as a percentage of the citywide
+          median. Finally, incomes in many block groups in north Minneapolis have declined as a percentage of the citywide median.
         </p>
-        <figure>
-          <figcaption>Figure 8: Percent Change in Normalized Median Household Income, Minneapolis, MN, 2000-2024</figcaption>
+        <p>
+          In an attempt to pull more obvious patterns out of the data, I converted the percentage point changes above into a percent
+          change in median household income as a percentage of the citywide median from 2000 to 2024. (<a class="fig-ref" href="#fig-9">Figure 9</a>). 
+        </p>
+        <figure id="fig-9">
+          <figcaption>Figure 9: Percent Change in Normalized Median Household Income, Minneapolis, MN, 2000-2024</figcaption>
           <p></p>
           <img src="images/mhi_change_pct.svg" alt="Map showing the percent change in relative median household income in Minneapolis, MN from 2000 to 2024"\>
         </figure>
-        <p>ADD ANALYSIS</p>
+        <p>
+          This map makes one thing apparent: the income increases in downtown, Loring Park, and the North Loop are all quite
+          significant. On a percent change level, incomes in these areas have increased at a much faster rate than those seen in
+          south Minneapolis (with one standalone exception). The largest percent declines are still seen in Lowry Hill and East
+          Isles, but otherwise declines are largely dispersed across the city. North Minneapolis seems to have seen the fewest
+          block groups with notable increases in their relative income levels, and broadly the patterns seen in this map match the
+          one above. 
+        </p>
+        <p>
+          As with the property concentration data, I finished my analysis of income data by comparing the percent change in each
+          block group's median household income to the percent change in median household income seen citywide. Overall, Minneapolis'
+          median household income increased about 114% between 2000 and 2025 (before accounting for inflation). By subtracting this
+          value from the percent change in each block group's median household income, I determined how each block group's change in
+          median household income compared to the citywide change in median household income (<a class="fig-ref" href="#fig-10">Figure 10</a>). 
+        </p>
+        <figure id="fig-10">
+          <figcaption>Figure 10: Percent Change in Median Household Income vs. Citywide Change, Minneapolis, MN, 2000-2024</figcaption>
+          <p></p>
+          <img src="images/mhi_change_vs_city_pct.svg" alt="Two maps showing the percent change in median household income across Minneapolis from 2000-2024 as compared to the citywide change">
+        </figure>
+        <p>
+          On a block-group-by-block-group level, these maps do not reveal much of a pattern: block groups whose median household
+          income grew faster and slower than the citywide rate are largely interspersed throughout. At a high level, though, they
+          do lend themselves to a couple conclusions. First, on the whole, north Minneapolis block groups have incomes that are
+          growing more slowly than the city as a whole, while Northeast block groups have incomes that are growing more quickly.
+          Incomes in and around downtown are growing notably faster than in the city as whole, while incomes in East Isles and
+          Lowry Hill are growing much slower. Finally, in south Minneapolis, block groups immediately west of I-35 largely have
+          income growth below the citywide average, while those immediately east of the highway largely have income growth above
+          the citywide average.
+        </p>
       </section>
       <section>
         <h3>Takeaways</h3>
         <p>
-          ADD SECTION CONCLUSION
+          Median household incomes in Minneapolis more than doubled between 2000 and 2024, though this does not take inflation into
+          account. For all this growth, however, the distribution of where incomes were highest and lowest within the city changed very
+          little. South Minneapolis, particularly in the west and southwest around the Chain of Lakes, had the majority of the
+          block groups with incomes above the city median in both years. Low income block groups were highly concentrated in the
+          center of the city, while incomes in north and Northeast Minneapolis were much more in line with the citywide median.
+          North Minneapolis and Northeast do appear to be on diverging trajectories, though, with income growth higher than average
+          in Northeast and lower in north Minneapolis. The most concentrated increases in median household income relative to 
+          the city as a whole occured downtown and in the neighboring North Loop and Loring Park, while the most concentrated
+          declines relative to the citywide median were located just to the southwest of that in Lowry Hill and East Isles. Despite
+          these changes, though, the geographic distribution of incomes within Minneapolis has been quite stable for the last 25 years.
         </p>
       </section>
-    </section>
-    <section id="interactive-map">
-      <h2>Interactive Map</h2>
-      <p>
-        ADD INTRO TO INTERACTIVE MAP
-      </p>
-      <iframe src="interactive_map.html"></iframe> 
     </section>
     <section>
       <h2>Conclusions</h2>
       <p>
-        ADD AN OVERALL CONCLUSION
+        TODO
       </p>
+    </section>
+    <section id="interactive-map">
+      <h2>Interactive Map</h2>
+      <p>
+        All of the data discussed above can be explored using this interactive map. Toggle between 2000 and 2024/25 data on the
+        basemap or show changes between the two years. Above this data, choose between 1984, 2000, 2016, and 2025 commercial
+        property footprints to see more directly how they line up. Hover over block groups or property footprints for quick facts
+        about them, and click for more extensive information. 
+      </p>
+      <iframe src="interactive_map.html"></iframe> 
     </section>
     <section>
       <h2>Future Work</h2>
