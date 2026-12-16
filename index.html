@@ -336,9 +336,87 @@
     </section>
     <section id="dataset-discussion">
       <h2>Dataset Discussion</h2>
-      <p>
-        ADD DATASET DISCUSSION - SEE CANVAS
-      </p>
+      <div>
+        <h3>Geography Files</h3>
+        <p>
+          I downloaded my geography files from two sources. The Minneapolis city boundaries and Minneapolis waterbodies files came
+          from the Minneapolis Open Data repository. The block group data came from the U.S. Census Bureau's TIGER/Line file
+          transfer server. The two Minneapolis files were published by the Minneapolis GIS office under the MapIT Minneapolis
+          initiative and were both downloaded as geojson files. The city boundaries file was last updated on April 28, 2026 and
+          the waterbodies file was last updated on November 4, 2020. The block group data came directly from the U.S. Census
+          Bureau as a zipped shapefile. It was last updated on January 19, 2011. 
+        </p>
+        <p>
+          I had no issues with data quality with any of my geography files. I did download block groups for the entire state of
+          Minnesota, so after converting all of my geography files to the Southern Minnesota State Plane I did have to clip the
+          block groups to the city boundaries. I also clipped the waterbodies to the city boundaries so that the few polygons that
+          continued outside the boundaries wouldn't show up on my maps.
+        </p>
+      </div>
+      <div>
+        <h3>Data Files</h3>
+        <p>
+          My data files also came from two sources. The historic land use data came from the Minnesota Geospatial Commons, and the Census
+          data came from NHGIS, along with the crosswalks for converting that data to 2010 geographies. The land use data was
+          published by the Metropolitan Council on July 13, 2026 and last updated on November 23, 2026. I downloaded it as a
+          file geodatabase. The Census data and crosswalks were downloaded from the IPUMS NHGIS website as csv files. The
+          geographic crosswalk files were last updated on December 31, 2025. The 2000 Census data was last updated on January
+          28, 2020 and the 2024 Census data was last updated on February 5, 2026. 
+        </p>
+        <p>
+          The NHGIS Census data did not have any quality issues, but because of the way that NHGIS has set up their crosswalk files
+          I could not download regular block group data for 2000. Instead, I had to download block group parts data. This did not
+          make the data any more difficult to work with, but it did require paying attention to which files I was downloading from
+          their data finder.<sup><a id="ref-6" href="#fn-6">[6]</a></sup> Due to the way that I processed my data, I never even
+          merged my Census data with the geographies, so it was not an issue that the data was contained in csv files.  
+        </p>
+        <p>
+          The historic land use data gave me considerably more trouble than the Census data. In the first place, I could not
+          get the website's geojson or shapefile downloads to work. To get around this, I downloaded the file geodatabase, opened
+          it in QGIS, ensured everything looked okay, and then exported the layer I cared about as a geojson. I then imported this
+          geojson file into my Python workflow. Fortunately, because it was a geojson, I was able to easily convert the file to the
+          Southern Minnesota State Plane and clip it to Minneapolis' boundaries.
+        </p>
+        <p>
+          Secondly, as discussed elsewhere on this page, the land use data had real concerns with data quality. In particular, the
+          data for 1984 is known to be unreliable for determining land uses at exact locations. Moreover, the quality of the data
+          and collection techniques have changed numerous times for the different years recorded in the dataset. As such, it is
+          not entirely clear when differences across time periods are caused by changes in land use and when they are caused by
+          changes in data collection/classification. At the level of analysis I undertook here, the data should be fairly
+          accurate, but it's hard for me to say with complete certainty. 
+        </p>
+        <p>
+          On the analytical side, each dataset presented me with a few challenges. Fortunately, the geographic crosswalks from
+          NHGIS made comparing data across years quite easy, so that was not one of them. However, there were a few quirks that I
+          did have to account for given the crosswalking I was doing of Census data. The first was in how to handle margins of error in the ACS
+          data. Following off of <a href="https://forum.ipums.org/t/how-to-apply-tract-crosswalk-with-ses/6788/2">this IPUMS forum answer</a>,
+          I squared each block group's MOE in the original data, added all of the MOEs from each source block group to every target
+          block group it was crosswalked to, and then found the square root of the resulting sum for each target block group. This
+          resulted in much larger MOEs for the crosswalked data than the original ACS data, which felt appropriate given the
+          estimation involved in the crosswalking itself.
+        </p>
+        <p>
+          The second obstacle I had to overcome with the crosswalking is that there is no completely accurate way to crosswalk
+          median household income data. Again the IPUMS forum was <a href="https://forum.ipums.org/t/using-medians-instead-of-count-w-geographic-crosswalks/4269">helpful</a>.
+          This time, what I decided to do was create a synthetic median for each crosswalked block group. To do this, I took the total
+          number of households in each original block group and multiplied that by the median household income of the block group to
+          create an aggregate income estimate. Then, I crosswalked the aggregate income and total households from each source block group
+          to each target block group according to proper the household weights in the crosswalk files. Then, I divided the aggregate
+          income in each crosswalked block group by the number of households in that block group to create a synthetic median for the
+          block group.
+        </p>
+          The land use dataset also presented me with some analytical challenges, most of which stemmed from the fact that the data
+          itself was organized as a large number of MultiPolygons representing aggregations of individual properties. As such, I
+          did not have information about individual properties or counts of properties. All I had was the area that the
+          MultiPolygons covered. To use this area, though, I first had to overlay each MultiPolygon onto every block group using
+          the intersection operation to split the MultiPolygons by block group. Then, I could conduct a spatial join to associate
+          each MultiPolygon section with only one block group. Having done this, I then converted the MultiPolygon sections
+          to an equal area CRS and calculated the area in square meters of each before converting back to the Southern Minnesota
+          State Plane. Then, finally, I could sum up the area of the MultiPolygon sections in each block group to find the aggregate
+          spatial coverage of commercial land uses within each. It took me a long time to realize that this was the workflow that
+          would work around the data's limitations, and all my early maps were completely off before I figured it out.
+        </p>
+      </div>
     </section>
     <section>
       <h2>Notes</h2>
@@ -378,20 +456,19 @@
         area of each block group that was covered by commercial land use MultiPolygons was the best proxy for determining the
         percentage of properties in each block group devoted to commercial uses. 
       </p>
+      <p id="fn-6">
+        <a href="#ref-6">[6]</a> The <a href="https://www.nhgis.org/geographic-crosswalks">NHGIS crosswalks</a> web page explains.
+        The reasoning behind this. Put simply, the crosswalks are intented to start with the smallest possible geography which, for
+        the 2000 Census was block group parts rather than regular block groups.
+      </p>
     </section>
     <section>
       <h2>Sources</h2>
-      <div>
-        <h4>Geography Files</h4>
-      </div>
-      <div>
-        <h4>Data Files</h4>
-        <p>
-          Jonathan Schroeder, David Van Riper, Steven Manson, Grace Cooper, Zachary Krause, Tracy Kugler, Tsu Zhu, and Steven
-          Ruggles. IPUMS National Historical Geographic Information System: Version 21.0 [dataset]. Minneapolis, MN: IPUMS. 2026.
-          <a href="http://doi.org/10.18128/D050.V21.0">http://doi.org/10.18128/D050.V21.0</a>
-        </p>
-      </div>
+      <ul>
+        <li>
+          IPUMS NHGIS, University of Minnesota, <a href="www.nhgis.org">www.nhgis.org</a>.
+        </li>
+      </ul>
     </section>
   </main>
   
